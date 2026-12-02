@@ -734,7 +734,6 @@
       const stepY = Math.round(26 * SCALE);
 
       ctx.fillStyle = 'rgb(120, 112, 128)';
-      ctx.fillText('@jin_22ee · 2026', hx, hy - stepY);
       ctx.fillText(`languages ${N}   phrases ${phraseCount}`, hx, hy);
       ctx.fillText(`letters ${String(phraseCount).padStart(5, '0').replace(/(\d{2})(\d{3})/, '$1,$2')}`, hx, hy + stepY);
 
