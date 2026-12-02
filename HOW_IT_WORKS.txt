@@ -1,43 +1,23 @@
-HOW IT WORKS - I Love You
-JIN2 · @jin_22ee
+HOW IT WORKS - I Love You (114 Languages)
 
-The whole artwork is one Python file. A heart is covered in rows of
-"I love you" in 114 languages, and the letters alone make its shape.
+A heart is covered in justified rows of "I love you" in 114 languages,
+mapped onto a 3D turning volume with metallic chrome reflections.
 
 1. The phrases
-   Each phrase was drawn once as a picture, because scripts like Arabic,
-   Hindi or Thai need their letters joined and shaped correctly.
-   Right-to-left languages are typed in from the right.
+   Each phrase was drawn once as an image sprite so scripts like Arabic,
+   Hindi, Tamil, or Thai keep proper shaping. Right-to-left languages type
+   in from right to left.
 
-2. The outline
-   The right half of the heart is a list of 48 points. It is mirrored
-   and filled to get the whole shape.
+2. The outline & depth
+   Half of the heart is defined by 48 normalized coordinates, mirrored and
+   filled. Distance transforms build flat side walls, bulging dome faces,
+   and a subtle raised inner rim.
 
-3. Rows of text
-   The heart is cut into rows. In each row, phrases are picked so they
-   fill the row exactly from edge to edge, like justified text. Only
-   whole phrases are used, so the edge of the heart is made of letters.
-   The front and the back get different phrases.
+3. Justified rows
+   Each horizontal row is packed edge-to-edge with phrases on the front,
+   back, and side walls.
 
-4. Depth
-   Every point inside the heart gets a thickness: flat sides all round,
-   faces that bulge towards the middle, and a slightly raised rim just
-   inside the edge. The sides carry short phrases too.
-
-5. Turning and light
-   The heart turns to the right around its vertical axis, once every
-   10 seconds. For every row, the front, the back and the sides are
-   turned and drawn far to near. The colour of each letter comes from
-   a simple chrome reflection: a bright sky above, a dark band in the
-   middle and a pink floor below, so the shine slides across the
-   letters as the heart turns.
-
-6. The start
-   In the first 3 seconds the phrases are typed in one by one, all over
-   the heart. Each frame fades into the next and a soft glow is added.
-
-Things you can try (for yourself)
-   WIDTH           size of the heart
-   WALL, DOME      how thick and how puffy it is
-   TURN            seconds for one turn
-   SKY, BAND, FLOOR   the colours
+4. Rotation & chrome shader
+   The heart rotates smoothly around its vertical axis every 10 seconds.
+   Normal vectors reflect a sky/horizon/floor pink-chrome gradient with
+   edge rim highlights, trailing frames, and dual-pass bloom glow.

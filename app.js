@@ -1,24 +1,24 @@
 /**
- * I LOVE YOU — 3D Chrome ASCII Heart in 114 Languages (Web Port)
- * Faithfully ported from JIN2 (@jin_22ee, 2026) i_love_you.py for browser & Netlify.
+ * I LOVE YOU — 3D Chrome Heart in 114 Languages
+ * Interactive HTML5 Canvas Renderer
  */
 
 (function () {
   'use strict';
 
-  // Canvas & Art Constants (scaled 2/3 from 1080x960 for crisp 30fps browser playback)
-  const W = 720;
-  const H = 640;
+  // Canvas & Art Constants (810x720 high-res with larger heart & crisp legible text)
+  const W = 810;
+  const H = 720;
   const SCALE = W / 1080;
   const CX = W / 2;
   const CY = H / 2;
-  const WIDTH = 840 * SCALE;
-  const TEXT_PX = 19 * SCALE;
-  const PITCH = Math.round(21 * SCALE);
-  const GAP = 14 * SCALE;
+  const WIDTH = 980 * SCALE;
+  const TEXT_PX = 24 * SCALE;
+  const PITCH = Math.round(26 * SCALE);
+  const GAP = 16 * SCALE;
   const TURN = 10.0;
-  const WALL = 22 * SCALE;
-  const DOME = 70 * SCALE;
+  const WALL = 24 * SCALE;
+  const DOME = 78 * SCALE;
   const LOOP = 20.0;
   const BUILD = 3.0;
   const TRAIL = 0.35;
@@ -696,6 +696,11 @@
     let accum = 0;
     const STEP = 1 / 30; // Locked 30fps logic cadence like i_love_you.py
 
+    const hudDot = document.getElementById('hud-dot');
+    const hudTime = document.getElementById('hud-time');
+    const hudLangLine = document.getElementById('hud-lang-line');
+    const hudLetterLine = document.getElementById('hud-letter-line');
+
     function drawComposite() {
       // Push trail buffer -> offCanvas
       for (let i = 0; i < W * H; i++) {
@@ -724,25 +729,11 @@
       ctx.drawImage(offCanvas, 0, 0);
       ctx.restore();
 
-      // Exact HUD overlay matching i_love_you.py
-      ctx.save();
-      ctx.font = `${Math.round(17 * SCALE)}px Consolas, Menlo, "DejaVu Sans Mono", monospace`;
-      ctx.textBaseline = 'top';
-
-      const hx = Math.round(64 * SCALE);
-      const hy = H - Math.round(70 * SCALE);
-      const stepY = Math.round(26 * SCALE);
-
-      ctx.fillStyle = 'rgb(120, 112, 128)';
-      ctx.fillText(`languages ${N}   phrases ${phraseCount}`, hx, hy);
-      ctx.fillText(`letters ${String(phraseCount).padStart(5, '0').replace(/(\d{2})(\d{3})/, '$1,$2')}`, hx, hy + stepY);
-
-      const dot = Math.floor(t * 2) % 2 === 0 ? '●' : ' ';
-      const timeStr = `${dot} t ${t.toFixed(2).padStart(5, '0')}s`;
-      ctx.fillStyle = 'rgb(255, 122, 182)';
-      const tw = ctx.measureText(timeStr).width;
-      ctx.fillText(timeStr, W - hx - tw, Math.round(30 * SCALE));
-      ctx.restore();
+      // Update sharp DOM HUD readouts
+      if (hudDot) hudDot.style.opacity = Math.floor(t * 2) % 2 === 0 ? '1' : '0';
+      if (hudTime) hudTime.textContent = `t ${t.toFixed(2).padStart(5, '0')}s`;
+      if (hudLangLine) hudLangLine.textContent = `languages ${N}   phrases ${phraseCount}`;
+      if (hudLetterLine) hudLetterLine.textContent = `letters ${String(phraseCount).padStart(5, '0').replace(/(\d{2})(\d{3})/, '$1,$2')}`;
     }
 
     function stepSimulation(dtSec, forceUpdate = false) {

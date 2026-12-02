@@ -24,12 +24,14 @@ html, body {
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: hidden;
 }
 
+/* Desktop & Tablet canvas framing */
 .canvas-frame {
   position: relative;
-  width: min(100vw, calc(100dvh * 1080 / 960));
-  height: min(100dvh, calc(100vw * 960 / 1080));
+  width: min(98vw, calc(96dvh * 810 / 720));
+  height: min(96dvh, calc(98vw * 720 / 810));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,6 +47,41 @@ html, body {
 
 #heart-canvas:active {
   cursor: grabbing;
+}
+
+/* Crisp Native HUD Overlays */
+.hud-timer {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top, 18px));
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgb(255, 122, 182);
+  font-variant-numeric: tabular-nums;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255, 122, 182);
+  transition: opacity 0.1s ease;
+}
+
+.hud-stats {
+  position: fixed;
+  left: 20px;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgb(135, 126, 144);
+  font-variant-numeric: tabular-nums;
+  z-index: 15;
+  pointer-events: none;
 }
 
 /* Loading Veil */
@@ -85,7 +122,7 @@ html, body {
   to { transform: rotate(360deg); }
 }
 
-/* Minimal Floating Control Dock (Top-anchored to stay clear of bottom Netlify badge & HUD) */
+/* Top Floating Control Dock */
 .control-dock {
   position: fixed;
   top: max(14px, env(safe-area-inset-top, 14px));
@@ -129,7 +166,13 @@ html, body {
   color: #ff9bc9;
 }
 
-@media (max-width: 560px) {
+/* Mobile Portrait Optimization: Enlarge heart edge-to-edge & place HUD cleanly */
+@media (max-width: 640px) {
+  .canvas-frame {
+    width: 105vw;
+    height: calc(105vw * 720 / 810);
+  }
+
   .control-dock {
     left: 50%;
     transform: translateX(-50%);
@@ -143,6 +186,18 @@ html, body {
     padding: 0 7px;
     font-size: 10px;
     gap: 4px;
+  }
+
+  .hud-timer {
+    top: calc(max(12px, env(safe-area-inset-top, 12px)) + 48px);
+    right: 16px;
+    font-size: 12px;
+  }
+
+  .hud-stats {
+    left: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    font-size: 11px;
   }
 }
 

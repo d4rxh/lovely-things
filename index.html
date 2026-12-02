@@ -9,17 +9,7 @@
 </head>
 <body>
   <main class="stage" id="stage">
-    <div class="canvas-frame" id="canvas-frame">
-      <canvas id="heart-canvas" width="720" height="640" aria-label="3D rotating heart composed of I love you in 114 languages"></canvas>
-
-      <!-- Subtle loading veil shown briefly while 114 language sprites preload -->
-      <div class="loader-veil" id="loader-veil">
-        <div class="loader-pulse"></div>
-        <div class="loader-text" id="loader-text">loading 114 languages · 0%</div>
-      </div>
-    </div>
-
-    <!-- Minimal floating gallery controls -->
+    <!-- Top Floating Controls (clear of bottom Netlify badge) -->
     <div class="control-dock" id="control-dock" aria-label="Artwork Controls">
       <button type="button" class="dock-btn" id="btn-pause" title="Pause / Resume (Space)">
         <svg id="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
@@ -41,6 +31,27 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
         <span>114 Languages</span>
       </button>
+    </div>
+
+    <!-- Crisp Native HUD Readouts -->
+    <div class="hud-timer" id="hud-timer">
+      <span class="hud-dot" id="hud-dot"></span>
+      <span id="hud-time">t 00.00s</span>
+    </div>
+
+    <div class="hud-stats" id="hud-stats">
+      <div id="hud-lang-line">languages 114 &nbsp; phrases 0</div>
+      <div id="hud-letter-line">phrases_shown 00,000</div>
+    </div>
+
+    <!-- Centered Heart Canvas -->
+    <div class="canvas-frame" id="canvas-frame">
+      <canvas id="heart-canvas" width="810" height="720" aria-label="3D rotating heart composed of I love you in 114 languages"></canvas>
+
+      <div class="loader-veil" id="loader-veil">
+        <div class="loader-pulse"></div>
+        <div class="loader-text" id="loader-text">loading 114 languages · 0%</div>
+      </div>
     </div>
 
     <!-- Collapsible 114 Languages Drawer -->

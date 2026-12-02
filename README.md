@@ -1,70 +1,46 @@
-# I LOVE YOU
+# lovely-things — I LOVE YOU
 
-Heart · ASCII Code Art · JIN2, 2026
+3D Chrome ASCII Code Art · **"I love you" in 114 Languages**
 
 ![I LOVE YOU](images/preview.gif)
 
-## Artist's Note
+## Overview
 
-Someone asked me to make a heart that says "I love you" to everyone, in every language.
-I had seen something like it before and had wanted to make one myself.
-"I love you" in 114 languages, written row by row, and the letters alone make the heart.
+A rotating 3D metallic-chrome heart composed entirely of **"I love you"** written row-by-row across **114 world languages** and scripts.
 
-| typing | turning | front |
+| Typing Reveal | Turning Profile | Front View |
 |---|---|---|
 | ![](images/01_typing.png) | ![](images/02_turning.png) | ![](images/03_front.png) |
 
-## Technology
+## Features & Architecture
 
-Python · NumPy · OpenCV · pygame-ce
+1. **114 Pre-Rendered Scripts**: Each phrase is drawn from pre-shaped transparent glyphs (`sprites/00.png`–`113.png`) so cursive, RTL, and complex scripts (Arabic, Hindi, Thai, Japanese, Korean, etc.) render accurately.
+2. **Parametric Heart Volume**: A 48-point contour is mirrored into a smooth heart silhouette with Euclidean distance transform depth, flat side walls, raised rim lip, and bulging faces.
+3. **Justified Multilingual Rows**: Phrases fill each horizontal row edge-to-edge on front, back, and side surfaces with progressive 3-second typing reveal (including right-to-left reveal for RTL languages).
+4. **Chrome Specular Lighting & Bloom**: Smooth vertical-axis 3D rotation with chrome sky/horizon/floor reflections, rim highlights, trail persistence, and dual-pass bloom glow.
 
-## Creative Process
+---
 
-1. Phrases: "I love you" in 114 languages, each drawn once so every script is shaped correctly.
-2. Outline: half a heart as a list of points, mirrored into the whole shape.
-3. Rows: each row of the heart is filled edge to edge with whole phrases, like justified text.
-4. Depth: flat sides, bulging faces and a raised rim give the heart its thickness.
-5. Turning and light: the heart turns to the right while a chrome reflection slides across the letters.
+## Netlify / Web Deployment
 
-## Technical Concepts
+This repository includes a static HTML5 Canvas web version (`index.html`, `styles.css`, `app.js`, `netlify.toml`) ready to deploy directly on **Netlify** with zero build steps:
 
-Justified text layout · distance transform for depth · rotation about the vertical axis with depth ordering
-Environment-style chrome reflection · trail and glow pass
+- **Build command**: *(leave empty)*
+- **Publish directory**: `.`
+- **Interactive Controls**:
+  - **Drag**: Scrub / rotate the 3D heart horizontally with touch or mouse
+  - **`Space`**: Pause / Resume animation
+  - **`R`**: Restart the 3-second typing reveal
+  - **`S`**: Save current frame as a PNG image
+  - **`114 Languages`**: Browse and search all 114 phrases
 
-## Source Code
+---
 
-The full Python source is free and included in this folder.
+## Running Locally in Python
 
-```
+```bash
 pip install -r requirements.txt
 python i_love_you.py
 ```
 
-Space pause, R restart, S screenshot, Esc quit.
-Rules for using this code:
-I share this code for you. Study it, change it, and use what you learn to make your own ASCII art.
-- Don't repost this code, or a big part of it, as your own.
-- Don't post my artwork (videos or images) as your own.
-- Don't sell it, or use it commercially without my permission.
-- Don't use it to train AI models.
-
-A credit to @jin_22ee is always appreciated. If you see my code or artwork posted as someone else's, please report it and let me know on Instagram [@jin_22ee](https://instagram.com/jin_22ee).
-
-Full terms: [LICENSE.txt](LICENSE.txt)
-
-If you'd like to support my work, the same code is also on [Payhip](https://payhip.com/b/SOw4m).
-
----
-
-## Web & Netlify Deployment
-
-This repository includes a browser-native HTML5 Canvas port (`index.html`, `styles.css`, `app.js`, `netlify.toml`) using the original `sprites/` assets so it deploys directly on **Netlify** without any build step:
-
-- **Build command**: *(leave empty)*
-- **Publish directory**: `.`
-- **Controls**: Drag horizontally to rotate, `Space` to pause/resume, `R` to restart, `S` to save PNG snapshot.
-
----
-
-Artist: JIN2 · Instagram [@jin_22ee](https://instagram.com/jin_22ee)
-© 2026 JIN2. All rights reserved. Images and video in this repository may not be reused without permission.
+Keys: `Space` pause, `R` restart, `S` screenshot, `Esc` quit.
