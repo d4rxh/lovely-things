@@ -85,11 +85,11 @@ html, body {
   to { transform: rotate(360deg); }
 }
 
-/* Minimal Floating Control Dock */
+/* Minimal Floating Control Dock (Top-anchored to stay clear of bottom Netlify badge & HUD) */
 .control-dock {
   position: fixed;
-  right: 16px;
-  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  top: max(14px, env(safe-area-inset-top, 14px));
+  left: 16px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -132,9 +132,8 @@ html, body {
 @media (max-width: 560px) {
   .control-dock {
     left: 50%;
-    right: auto;
     transform: translateX(-50%);
-    bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    top: max(12px, env(safe-area-inset-top, 12px));
     max-width: calc(100vw - 16px);
     gap: 2px;
     padding: 4px;
